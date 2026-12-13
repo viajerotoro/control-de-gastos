@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control de gastos</title>
+  <meta name="claude:search" content="Aplicación web para registrar ingresos y gastos personales. Se cargan movimientos con categoría y fecha, se filtran por mes, tipo o texto, y un gráfico de dona muestra los gastos por categoría. Diseño claro con cabecera violeta, tarjetas de resumen y versión para celular. Similar a una planilla de presupuesto o billetera personal.">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="cabecera">
+    <h1>💰 Control de gastos</h1>
+    <p class="subtitulo">Registrá tus ingresos y gastos, y mirá en qué se va la plata.</p>
+  </header>
+
+  <main class="contenedor">
+    <!-- Resumen: se completa desde app.js -->
+    <section class="resumen" aria-label="Resumen del período">
+      <div class="tarjeta">
+        <span class="etiqueta">Ingresos</span>
+        <strong id="total-ingresos" class="monto positivo">$ 0</strong>
+      </div>
+      <div class="tarjeta">
+        <span class="etiqueta">Gastos</span>
+        <strong id="total-gastos" class="monto negativo">$ 0</strong>
+      </div>
+      <div class="tarjeta destacada">
+        <span class="etiqueta">Saldo</span>
+        <strong id="saldo" class="monto">$ 0</strong>
+      </div>
+    </section>
+
+    <div class="columnas">
+      <!-- Formulario para cargar o editar un movimiento -->
+      <section class="panel">
+        <h2 id="titulo-formulario">Nuevo movimiento</h2>
+        <form id="formulario" novalidate>
+          <div class="tipo-selector" role="radiogroup" aria-label="Tipo de movimiento">
+            <label><input type="radio" name="tipo" value="gasto" checked> Gasto</label>
+            <label><input type="radio" name="tipo" value="ingreso"> Ingreso</label>
+          </div>
+
+          <label for="descripcion">Descripción</label>
+          <input id="descripcion" type="text" maxlength="60" placeholder="Ej.: Supermercado" required>
+
+          <label for="monto">Monto</label>
+          <input id="monto" type="number" min="1" step="0.01" placeholder="Ej.: 25000" required>
+
+          <label for="categoria">Categoría</label>
+          <select id="categoria"></select>
+
+          <label for="fecha">Fecha</label>
+          <input id="fecha" type="date" required>
+
+          <p id="error" class="error" role="alert"></p>
+
+          <div class="botones">
+            <button type="submit" id="boton-guardar">Agregar</button>
+            <button type="button" id="boton-cancelar" class="secundario" hidden>Cancelar</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Gráfico de gastos por categoría (dibujado con canvas, sin librerías) -->
+      <section class="panel">
+        <h2>Gastos por categoría</h2>
+        <canvas id="grafico" width="320" height="320" aria-label="Gráfico de gastos por categoría"></canvas>
+        <ul id="leyenda" class="leyenda"></ul>
+      </section>
+    </div>
+
+    <!-- Lista de movimientos con filtros -->
+    <section class="panel">
+      <div class="encabezado-lista">
+        <h2>Movimientos</h2>
+        <div class="acciones">
+          <button type="button" id="boton-ejemplo" class="secundario">Cargar ejemplo</button>
+          <button type="button" id="boton-exportar" class="secundario">Exportar CSV</button>
+          <button type="button" id="boton-borrar-todo" class="peligro">Borrar todo</button>
+        </div>
+      </div>
+
+      <div class="filtros">
+        <input id="filtro-texto" type="search" placeholder="🔎 Buscar…" aria-label="Buscar por descripción">
+        <input id="filtro-mes" type="month" aria-label="Filtrar por mes">
+        <select id="filtro-tipo" aria-label="Filtrar por tipo">
+          <option value="todos">Todos</option>
+          <option value="ingreso">Ingresos</option>
+          <option value="gasto">Gastos</option>
+        </select>
+        <select id="filtro-categoria" aria-label="Filtrar por categoría">
+          <option value="todas">Todas las categorías</option>
+        </select>
+      </div>
+
+      <ul id="lista" class="lista"></ul>
+      <p id="vacio" class="vacio">Todavía no hay movimientos. Cargá uno o tocá "Cargar ejemplo".</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    Hecho con HTML, CSS y JavaScript · Los datos se guardan solo en tu navegador
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
