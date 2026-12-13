@@ -2,7 +2,7 @@
 
 Aplicación web para registrar ingresos y gastos personales y ver en qué se va la plata. Hecha con **HTML, CSS y JavaScript puro**, sin librerías ni servidor.
 
-**👉 Probala acá:** https://viajerotoro.github.io/control-gastos/
+**👉 Probala acá:** https://viajerotoro.github.io/control-de-gastos/
 
 | Escritorio | Celular |
 |---|---|
